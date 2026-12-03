@@ -1,4 +1,4 @@
-package com.example.weather_agent;
+package com.example.weatheragent;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
