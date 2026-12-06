@@ -23,7 +23,7 @@ public class WeatherService {
     public String getCurrentWeather(
             @ToolParam(description = "The name of the city, e.g., London, Tokyo, or New York") String city) {
 
-        log.info("AI Agent called getCurrentWeather for city: {}", city);
+        log.info("getCurrentWeather called for city: {}", city);
 
         // city name ->latitude & longitude
         GeoResponse geo = restClient.get()
