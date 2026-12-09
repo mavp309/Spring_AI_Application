@@ -88,14 +88,14 @@ public class DatabaseService {
         }
 
         if (cleaned.contains(";") || FORBIDDEN_SQL.matcher(cleaned).find()) {
-            return "ERROR: Query rejected because it contains forbidden or multi-statement SQL.";
+            return "ERROR: Query rejected.";
         }
 
         try {
             List<Map<String, Object>> rows = jdbcTemplate.queryForList(cleaned);
 
             if (rows.isEmpty()) {
-                return "Query executed successfully, but returned 0 rows.";
+                return "Query executed successfully, returned 0 rows.";
             }
 
             int limit = Math.min(rows.size(), 50);

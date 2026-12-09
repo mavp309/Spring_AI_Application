@@ -39,11 +39,11 @@ public class WeatherController {
     }
 
     @GetMapping("/ask")
-    public String ask(@RequestParam String q) {
+    public AgentResponse ask(@RequestParam String q) {
         return chatClient.prompt()
                 .user(q)
                 .tools(weatherService,shopService)
                 .call()
-                .content();
+                .entity(AgentResponse.class);
     }
 }
