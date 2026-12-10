@@ -25,7 +25,7 @@ public class DatabaseService {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    @Tool(description = "Inspect the live database schema. Returns all table names, column names, data types, and foreign key relationships. Always call this first before writing any SQL query.")
+    //@Tool(description = "Inspect the live database schema. Returns all table names, column names, data types, and foreign key relationships. Always call this first before writing any SQL query.")
     public String getDatabaseSchema() {
         log.info("AI Agent called getDatabaseSchema()");
 
