@@ -87,7 +87,7 @@ Import the sample database (`products`, `invoices`, `invoice_items`) into your l
 mysql -u root -p < shopdb.sql
 ```
 
-### 2. Configure Your API Key
+### 3. Configure Your API Key
 
 **In GitHub Codespaces (recommended):**
 1. Go to **GitHub Settings → Codespaces → Secrets → New secret**.
