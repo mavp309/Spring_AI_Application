@@ -60,6 +60,20 @@
         const res = await fetch('/ask?q=' + encodeURIComponent(q));
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         loading.textContent = await res.text();
+        if (result.type === 'REFUSED') {
+    loading.textContent = result.refusalMessage;
+  } else if (result.data && result.data.length > 0) {
+    loading.textContent = result.data
+      .map(row => {
+        const props = Object.entries(row.properties || {})
+          .map(([key, val]) => `${key}: ${val}`)
+          .join(' | ');
+        return `${row.item} — ${props}`;
+      })
+      .join('\n');
+  } else {
+    loading.textContent = 'No matching data found.';
+  }
       } catch (err) {
         loading.textContent = 'Error: ' + err.message;
       } finally {
