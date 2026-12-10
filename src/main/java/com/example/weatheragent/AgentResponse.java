@@ -18,12 +18,12 @@ public record AgentResponse(
 
         // @JsonPropertyDescription("Populate ONLY for bill/invoice/cart queries; otherwise null")
         // InvoiceFormat invoice,
-
-        @JsonPropertyDescription("Set to WEATHER, DATABASE, or REFUSED")
+        @JsonProperty(required= true)
+        @JsonPropertyDescription("REQUIRED. Set to WEATHER, DATABASE, or REFUSED")
         String type,
 
-        @JsonPropertyDescription("List of result objects using exact column names from the database schema (or weather fields). Include ONLY the specific field(s) the user asked for—e.g., if they only ask for milk's quantity, include ONLY stock_quantity and omit price, id, etc.")
-        List<Map<String, Object>> data,
+        @JsonPropertyDescription("List of result objects using exact column names from the database schema (or weather fields). Each entry MUST have 'item' and 'properties', plus 'context' when items belong to a parent like an invoice.")
+        List<ResultItem> data,
 
         @JsonPropertyDescription("Populate ONLY when refusing an off-topic query; otherwise null")
         String refusalMessage
@@ -52,4 +52,16 @@ public record AgentResponse(
     // ) {}
 
     // public record LineItem(String productName, int quantity, double lineTotal) {}
+        public record ResultItem(
+            @JsonPropertyDescription("Optional parent identifier when querying items inside a container (e.g., 'INV-101' when listing products in an invoice). Leave null for standalone product, weather, or invoice-total queries.")
+            String context,
+
+            @JsonProperty(required = true)
+            @JsonPropertyDescription("REQUIRED. The exact subject asked about (e.g., 'Cheddar Cheese', 'Whole Milk', 'INV-101', 'London'). Never null or empty.")
+            String item,
+
+            @JsonProperty(required = true)
+            @JsonPropertyDescription("REQUIRED. Map containing ONLY the requested property/column and value (e.g., {'quantity': 2} or {'price': 6.4}).")
+            Map<String, Object> properties
+    ) {}
 }
