@@ -54,7 +54,7 @@
       addMessage(q, 'user');
       input.value = '';
       sendBtn.disabled = true;
-      const loading = addMessage('Checking live weather...', 'bot');
+      const loading = addMessage('fetching data...', 'bot');
 
       try {
         const res = await fetch('/ask?q=' + encodeURIComponent(q));
