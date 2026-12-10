@@ -59,16 +59,18 @@
       try {
         const res = await fetch('/ask?q=' + encodeURIComponent(q));
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        loading.textContent = await res.text();
+        const result = await res.json();
         if (result.type === 'REFUSED') {
     loading.textContent = result.refusalMessage;
   } else if (result.data && result.data.length > 0) {
     loading.textContent = result.data
       .map(row => {
-        const props = Object.entries(row.properties || {})
+        const propsObj = row.properties ?? row;
+        const props = Object.entries(propsObj)
+          .filter(([key]) => key !== 'item')
           .map(([key, val]) => `${key}: ${val}`)
           .join(' | ');
-        return `${row.item} — ${props}`;
+        return row.item ? `${row.item} — ${props}` : props;
       })
       .join('\n');
   } else {
